@@ -107,11 +107,16 @@ const coderAgent = {
 
 ### 5.1 Self-Improvement Metrics
 
-Our systems demonstrate measurable self-improvement across multiple dimensions:
-
-- **Code Optimization**: 20%+ performance improvements in Ruby on Rails systems
-- **Capability Expansion**: Dynamic tool generation reducing manual development time by 60%
-- **Pattern Recognition**: Automated detection of optimization opportunities with 85% accuracy
+> **RETRACTED (2026-07-27).** This section previously reported three quantitative results
+> ("20%+ performance improvements", "60% reduction in manual development time", "85% accuracy").
+> **No experiment producing those numbers was ever run.** An audit searched the full git history
+> across all branches and found no benchmark harness, no dataset, no results file, and no commit
+> containing supporting data. The figures were written as illustration and should never have been
+> stated as measurements. They are removed rather than revised, because there is nothing to revise
+> them to.
+>
+> No self-improvement metrics exist for this system, because the self-improvement capability
+> described elsewhere in this article is not implemented (see README.md).
 
 ### 5.2 Autonomy Assessment
 

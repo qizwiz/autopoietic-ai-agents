@@ -1,15 +1,29 @@
 # Autopoietic AI Agents
 
-Real autonomous AI agents with genuine decision-making capabilities, not theater.
+An experiment in multi-agent orchestration against the Azure OpenAI Assistants API.
 
-## Features
+> **Accuracy note (2026-07-27).** An audit of this repo found the original feature list claimed
+> capabilities the code does not implement. The list below has been corrected to describe what the
+> source actually does. The name "autopoietic" describes the intent behind the experiment, not a
+> property of the implementation. Corrections are itemised in [ACCURACY.md](ACCURACY.md).
 
-- **True Autonomy**: Agents make real decisions using Azure OpenAI API
-- **Multi-Agent System**: Specialized agents with unique personalities  
-- **Voice Integration**: ThePrimeagen-style voice for coder agent
-- **Emacs Integration**: Deep integration with development environment
-- **Dynamic Tool Generation**: JIT capability creation
-- **Self-Improving Architecture**: Autopoietic systems that evolve
+## What this actually does
+
+- **Real API calls**: agents run against the Azure OpenAI Assistants API (threads, runs, tool outputs)
+- **Multiple agent roles**: five role definitions that share assistant configuration; the role name is
+  passed in the prompt, and each role supplies its own `tools` array
+- **Voice output**: role-specific macOS `say` voices
+- **Emacs integration**: an `execute_emacs` tool
+- **Tool selection**: a static skill-to-tool table (`generateDynamicTools`) — tools are *selected* from
+  a fixed set, not synthesised at run time
+
+## Not implemented (was previously claimed here)
+
+- **Self-modification / autopoiesis.** No code path reads, mutates, reloads or re-executes this
+  program's own source. There is no fitness function, mutation operator, or generation loop.
+- **JIT capability creation.** `generateDynamicTools` is a hardcoded `Map` lookup keyed by skill string.
+- **Per-agent personalities.** The authored personality prose is assigned to a local object and is
+  never sent in any request body (no `additional_instructions` is used).
 
 ## Quick Start
 
